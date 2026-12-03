@@ -1,4 +1,4 @@
-import { GameConfig, Move, ValidationResult } from './types';
+import type { GameConfig, Move, ValidationResult } from './types';
 import { generateBoard } from './generator';
 import { isTileFree } from './rules';
 import { DEFAULT_CONFIG } from './game';
