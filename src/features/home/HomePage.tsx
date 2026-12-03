@@ -13,7 +13,7 @@ interface HomePageProps {
 
 export default function HomePage({ onNavigate }: HomePageProps) {
   return <main className="kiosk-shell">
-    <header className="brand"><span className="brand-mark">R</span><span>RAYA NUTS</span></header>
+    <header className="brand"><img className="brand-logo" src="/assets/raya-foods-logo.svg" alt="Raya Nuts" /></header>
     <section className="welcome"><p className="eyebrow">FOIRE DE LA PRODUCTION NATIONALE 2026</p><h1>Bienvenue dans<br/><em>l’expérience Raya</em></h1><p className="intro">Découvrez, jouez et partagez un moment avec nous.</p></section>
     <nav className="experience-grid" aria-label="Expériences Raya">{items.map((item)=>{
       const content=<><span className="card-number">{item.number}</span><span className="card-copy"><span className="card-icon"><item.Icon size={19} strokeWidth={1.8} /></span><strong>{item.title}</strong><small>{item.detail}</small></span><ArrowUpRight className="card-arrow" size={22} aria-hidden="true" /></>;
@@ -24,4 +24,5 @@ export default function HomePage({ onNavigate }: HomePageProps) {
     <footer>Découvrez · Jouez · Partagez</footer>
   </main>;
 }
+
 
