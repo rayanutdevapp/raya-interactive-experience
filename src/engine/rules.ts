@@ -1,4 +1,4 @@
-import { Tile } from './types';
+import type { Tile } from './types';
 
 /**
  * Vérifie si une tuile est libre (sélectionnable et jouable).
