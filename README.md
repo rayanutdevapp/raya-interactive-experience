@@ -23,7 +23,8 @@ Independent React + TypeScript + Vite application for the Raya interactive kiosk
 
 Keep these credentials isolated from the existing game.
 
+## Tests and styling
 
-## Tests
+- Run `npm test` to execute the Mahjong engine tests.
+- Tailwind CSS 3 is configured through `tailwind.config.js` and `postcss.config.js`.
 
-Run `npm test` to execute the Mahjong engine tests.
