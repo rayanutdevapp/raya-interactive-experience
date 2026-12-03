@@ -1,4 +1,4 @@
-import { GameConfig, GameState, GameStatus, Move, MoveRecord, Tile } from './types';
+import type { GameConfig, GameState, GameStatus, Move, MoveRecord, Tile } from './types';
 import { generateBoard } from './generator';
 import { isTileFree, getAvailablePairs, isGameBlocked } from './rules';
 import { PRNG } from './prng';
