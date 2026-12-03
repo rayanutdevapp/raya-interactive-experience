@@ -23,3 +23,7 @@ Independent React + TypeScript + Vite application for the Raya interactive kiosk
 
 Keep these credentials isolated from the existing game.
 
+
+## Tests
+
+Run `npm test` to execute the Mahjong engine tests.
