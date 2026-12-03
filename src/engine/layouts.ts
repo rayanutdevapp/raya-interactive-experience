@@ -1,4 +1,4 @@
-import { TilePosition } from './types';
+import type { TilePosition } from './types';
 
 export interface Layout {
   id: number;
