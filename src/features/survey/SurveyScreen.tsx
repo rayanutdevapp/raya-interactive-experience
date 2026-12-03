@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Check, Send } from 'lucide-react';
 import PageFrame from '../../app/PageFrame';
+import { supabase } from '../../lib/supabase/client';
 
 interface SurveyScreenProps { onHome: () => void }
 
@@ -29,6 +30,8 @@ export default function SurveyScreen({ onHome }: SurveyScreenProps) {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [comment, setComment] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   function toggleSelection(value: string, selected: string[], setSelected: (values: string[]) => void, exclusiveValue?: string) {
     if (value === exclusiveValue) {
@@ -39,14 +42,32 @@ export default function SurveyScreen({ onHome }: SurveyScreenProps) {
     setSelected(withoutExclusive.includes(value) ? withoutExclusive.filter((item) => item !== value) : [...withoutExclusive, value]);
   }
 
-  function submitSurvey(event: FormEvent<HTMLFormElement>) {
+  async function submitSurvey(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (awareness && rating !== null) setSubmitted(true);
+    if (!awareness || rating === null) return;
+    if (!supabase) {
+      setErrorMessage('Le formulaire est momentanément indisponible. Réessaie plus tard.');
+      return;
+    }
+    setSubmitting(true);
+    setErrorMessage('');
+    const { error } = await supabase.from('survey_responses').insert({
+      awareness,
+      discovery_channels: discoveryChannels,
+      favorite_product: favorite || null,
+      rating,
+      tags: selectedTags,
+      comment: comment.trim() || null,
+    });
+    if (error) setErrorMessage('Ton avis n’a pas pu être envoyé. Vérifie ta connexion et réessaie.');
+    else setSubmitted(true);
+    setSubmitting(false);
   }
 
   return <PageFrame eyebrow="VOTRE AVIS COMPTE" title={submitted ? 'Merci pour votre avis !' : 'Votre avis nous aide à grandir !'} description={submitted ? 'Merci de nous aider à rendre l’expérience Raya encore meilleure.' : 'Quelques réponses rapides nous aideront à mieux vous connaître.'} onHome={onHome}>
-    {submitted ? <section className="success-panel"><span className="success-icon"><Check size={30} /></span><h2>Merci d’avoir participé</h2><p>Votre réponse a bien été prise en compte pour cette session.</p><button className="primary-button" type="button" onClick={onHome}>Retour à l’accueil</button></section> :
+    {submitted ? <section className="success-panel"><span className="success-icon"><Check size={30} /></span><h2>Merci d’avoir participé</h2><p>Votre avis a bien été enregistré.</p><button className="primary-button" type="button" onClick={onHome}>Retour à l’accueil</button></section> :
       <form className="survey-form" onSubmit={submitSurvey}>
+        {errorMessage && <p className="survey-error" role="alert">{errorMessage}</p>}
         <fieldset className="survey-question">
           <legend>Connaissiez-vous notre marque avant aujourd’hui ? <span>*</span></legend>
           <div className="choice-grid awareness-grid" role="group" aria-label="Notoriété de la marque">
@@ -86,8 +107,7 @@ export default function SurveyScreen({ onHome }: SurveyScreenProps) {
           <label className="comment-label">Un commentaire ? <span>(facultatif)</span><textarea value={comment} onChange={(event) => setComment(event.target.value)} rows={2} maxLength={400} placeholder="Votre message" /></label>
         </fieldset>
 
-        <div className="survey-submit-row"><small>Temps estimé : moins d’une minute</small><button className="primary-button" type="submit" disabled={!awareness || rating === null}>Envoyer mon avis <Send size={17} /></button></div>
+        <div className="survey-submit-row"><small>Temps estimé : moins d’une minute</small><button className="primary-button" type="submit" disabled={!awareness || rating === null || submitting}>{submitting ? 'Envoi…' : 'Envoyer mon avis'} {!submitting && <Send size={17} />}</button></div>
       </form>}
   </PageFrame>;
 }
-

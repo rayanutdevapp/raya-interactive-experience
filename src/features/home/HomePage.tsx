@@ -21,8 +21,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         ? <a className="experience-card" key={item.number} href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>
         : <button className="experience-card" key={item.number} type="button" onClick={() => onNavigate(item.route)}>{content}</button>;
     })}</nav>
-    <footer>Découvrez · Jouez · Partagez</footer>
+    <footer>Découvrez · Jouez · Partagez <a className="admin-access" href="#/admin">Administration</a></footer>
   </main>;
 }
-
 

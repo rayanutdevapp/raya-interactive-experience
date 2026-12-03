@@ -24,6 +24,14 @@ Independent React + TypeScript + Vite application for the Raya interactive kiosk
 
 Keep these credentials isolated from the existing game.
 
+## Administration and visitor feedback
+
+- Open the administration screen at `/#/admin`.
+- Visitor survey responses are stored in `public.survey_responses`; only emails in `private.admin_emails` can read them.
+- Public visitors can submit answers but cannot read or change stored responses.
+- Sign in with an administrator account created in Supabase Auth. Add its verified email to `private.admin_emails` using the Supabase SQL editor.
+- The admin screen supports search, rating filters, a summary, and CSV export.
+
 ## Tests and styling
 
 - Run `npm test` to execute the Mahjong engine tests.
