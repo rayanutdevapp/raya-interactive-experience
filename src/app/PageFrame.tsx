@@ -24,7 +24,7 @@ export default function PageFrame({ eyebrow, title, description, onHome, childre
         <p className="intro">{description}</p>
       </section>
       {children}
-      <footer>Raya Nuts · Découvrez · Jouez · Partagez</footer>
+      <footer>Découvrez · Jouez · Partagez</footer>
     </main>
   );
 }
