@@ -1,4 +1,4 @@
-import { Tile } from './types';
+import type { Tile } from './types';
 import { PRNG } from './prng';
 import { getAvailablePairs, getFreeTiles } from './rules';
 
