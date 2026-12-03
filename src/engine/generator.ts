@@ -1,6 +1,7 @@
 import { PRNG } from './prng';
-import { Tile } from './types';
-import { getLayout, Layout } from './layouts';
+import type { Tile } from './types';
+import { getLayout } from './layouts';
+import type { Layout } from './layouts';
 import { isTileFree } from './rules';
 
 export interface GenerateBoardOptions {
