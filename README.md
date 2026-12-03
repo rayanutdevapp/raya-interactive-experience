@@ -17,12 +17,19 @@ Independent React + TypeScript + Vite application for the Raya interactive kiosk
 - `src/features/survey`: visitor survey
 - `src/features/social`: social links and QR codes
 - `src/features/admin`: administration
+- `src/i18n`: French and Arabic interface translations and saved language preference
 - `src/engine`: reusable Mahjong engine retained for future use
 - `src/lib/supabase`: client for this project's independent Supabase instance
 - `public/catalogues/catalogue-rayanuts-2026.pdf`: original product catalogue, copied unchanged
 - `public/assets`: brand, product, game, social, and campaign media
 
 Keep these credentials isolated from the existing game.
+
+## Languages
+
+- The interface supports French and Arabic. Visitors can switch languages from every screen; their choice is saved on the device.
+- Arabic screens use right-to-left layout.
+- The embedded 2026 catalogue remains the original PDF; its viewer controls are translated, while the document pages are unchanged.
 
 ## Administration and visitor feedback
 

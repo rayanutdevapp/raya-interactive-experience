@@ -5,6 +5,7 @@ import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import PageFrame from '../../app/PageFrame';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface CatalogScreenProps { onHome: () => void }
 
@@ -12,6 +13,7 @@ const catalogPdf = `${import.meta.env.BASE_URL}catalogues/catalogue-rayanuts-202
 GlobalWorkerOptions.workerSrc = workerUrl;
 
 export default function CatalogScreen({ onHome }: CatalogScreenProps) {
+  const { t } = useLanguage();
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [pageCount, setPageCount] = useState(0);
@@ -110,15 +112,15 @@ export default function CatalogScreen({ onHome }: CatalogScreenProps) {
   }
 
   return (
-    <PageFrame eyebrow="CATALOGUE RAYA · ÉDITION 2026" title="Découvrez nos produits" description="Feuilletez le catalogue officiel, page par page." onHome={onHome}>
+    <PageFrame eyebrow={t('catalogEyebrow')} title={t('catalogTitle')} description={t('catalogDescription')} onHome={onHome}>
       <div className="pdf-actions">
-        <span>Catalogue original · {pageCount || '…'} pages</span>
+        <span>{t('catalogOriginal')} · {pageCount || '…'} {t('pages')}</span>
         <div className="pdf-action-links">
-          <a href={catalogPdf} target="_blank" rel="noreferrer">Ouvrir le PDF <ArrowUpRight size={17} /></a>
-          <a href={catalogPdf} download>Télécharger <Download size={17} /></a>
+          <a href={catalogPdf} target="_blank" rel="noreferrer">{t('openPdf')} <ArrowUpRight size={17} /></a>
+          <a href={catalogPdf} download>{t('download')} <Download size={17} /></a>
         </div>
       </div>
-      <section className="pdf-carousel" aria-roledescription="carrousel" aria-label="Catalogue officiel Raya">
+      <section className="pdf-carousel" aria-roledescription="carousel" aria-label={t('officialCatalog')}>
         <div
           className="pdf-page-stage"
           ref={viewerRef}
@@ -127,21 +129,20 @@ export default function CatalogScreen({ onHome }: CatalogScreenProps) {
           onTouchStart={(event) => { touchStartX.current = event.touches[0].clientX; }}
           onTouchEnd={onTouchEnd}
         >
-          {loading && <div className="pdf-loading" role="status">Préparation de la page…</div>}
+          {loading && <div className="pdf-loading" role="status">{t('loadingPage')}</div>}
           {pageError
-            ? <div className="pdf-loading pdf-error" role="alert">Le PDF ne peut pas être affiché. Ouvrez-le ou téléchargez-le avec les boutons ci-dessus.</div>
-            : <canvas className="pdf-page-canvas" ref={canvasRef} aria-label={`Page ${pageNumber} sur ${pageCount}`} />}
+            ? <div className="pdf-loading pdf-error" role="alert">{t('pdfError')}</div>
+            : <canvas className="pdf-page-canvas" ref={canvasRef} aria-label={`${t('page')} ${pageNumber} ${t('of')} ${pageCount}`} />}
         </div>
         <div className="pdf-carousel-controls">
-          <button type="button" onClick={() => goToPage(pageNumber - 1)} disabled={pageNumber <= 1 || pageCount === 0}><ArrowLeft size={18} /><span>Précédente</span></button>
-          <span className="pdf-page-count">Page <strong>{pageNumber}</strong> sur <strong>{pageCount || '…'}</strong></span>
-          <button type="button" onClick={() => goToPage(pageNumber + 1)} disabled={pageNumber >= pageCount || pageCount === 0}><span>Suivante</span><ArrowRight size={18} /></button>
+          <button type="button" onClick={() => goToPage(pageNumber - 1)} disabled={pageNumber <= 1 || pageCount === 0}><ArrowLeft size={18} /><span>{t('previous')}</span></button>
+          <span className="pdf-page-count">{t('page')} <strong>{pageNumber}</strong> {t('of')} <strong>{pageCount || '…'}</strong></span>
+          <button type="button" onClick={() => goToPage(pageNumber + 1)} disabled={pageNumber >= pageCount || pageCount === 0}><span>{t('next')}</span><ArrowRight size={18} /></button>
         </div>
-        {pageCount > 1 && <nav className="pdf-page-dots" aria-label="Choisir une page">{Array.from({ length: pageCount }, (_, index) => index + 1).map((page) =>
-          <button key={page} className={page === pageNumber ? 'active' : ''} type="button" onClick={() => goToPage(page)} aria-label={`Aller à la page ${page}`} aria-current={page === pageNumber ? 'page' : undefined} />,
+        {pageCount > 1 && <nav className="pdf-page-dots" aria-label={t('choosePage')}>{Array.from({ length: pageCount }, (_, index) => index + 1).map((page) =>
+          <button key={page} className={page === pageNumber ? 'active' : ''} type="button" onClick={() => goToPage(page)} aria-label={`${t('page')} ${page}`} aria-current={page === pageNumber ? 'page' : undefined} />,
         )}</nav>}
       </section>
     </PageFrame>
   );
 }
-

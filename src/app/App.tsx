@@ -3,6 +3,7 @@ import HomePage from '../features/home/HomePage';
 import AdminScreen from '../features/admin/AdminScreen';
 import SocialScreen from '../features/social/SocialScreen';
 import SurveyScreen from '../features/survey/SurveyScreen';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const CatalogScreen = lazy(() => import('../features/catalog/CatalogScreen'));
 
@@ -15,6 +16,7 @@ function readScreen(): Screen {
 }
 
 export default function App() {
+  const { t } = useLanguage();
   const [screen, setScreen] = useState<Screen>(readScreen);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export default function App() {
     window.location.hash = next === 'home' ? '#/' : `#/${next}`;
   };
 
-  if (screen === 'catalog') return <Suspense fallback={<main className="kiosk-shell"><p className="intro">Chargement du catalogue…</p></main>}><CatalogScreen onHome={() => navigate('home')} /></Suspense>;
+  if (screen === 'catalog') return <Suspense fallback={<main className="kiosk-shell"><p className="intro">{t('loadingPage')}</p></main>}><CatalogScreen onHome={() => navigate('home')} /></Suspense>;
   if (screen === 'survey') return <SurveyScreen onHome={() => navigate('home')} />;
   if (screen === 'social') return <SocialScreen onHome={() => navigate('home')} />;
   if (screen === 'admin') return <AdminScreen onHome={() => navigate('home')} />;

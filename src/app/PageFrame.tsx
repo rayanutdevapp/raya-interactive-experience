@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import LanguageSwitcher from '../i18n/LanguageSwitcher';
 
 interface PageFrameProps {
   eyebrow: string;
@@ -10,13 +12,15 @@ interface PageFrameProps {
 }
 
 export default function PageFrame({ eyebrow, title, description, onHome, children }: PageFrameProps) {
+  const { t } = useLanguage();
   return (
     <main className="kiosk-shell subpage-shell">
       <header className="subpage-topbar">
         <button className="back-button" type="button" onClick={onHome}>
-          <ArrowLeft size={19} /> <span>Accueil</span>
+          <ArrowLeft size={19} /> <span>{t('home')}</span>
         </button>
         <div className="brand"><img className="brand-logo" src="/assets/raya-foods-logo.svg" alt="Raya Nuts" /></div>
+        <LanguageSwitcher />
       </header>
       <section className="subpage-heading">
         <p className="eyebrow">{eyebrow}</p>
@@ -24,8 +28,7 @@ export default function PageFrame({ eyebrow, title, description, onHome, childre
         <p className="intro">{description}</p>
       </section>
       {children}
-      <footer>Découvrez · Jouez · Partagez</footer>
+      <footer>{t('tagline')}</footer>
     </main>
   );
 }
-

@@ -3,26 +3,19 @@ import type { FormEvent } from 'react';
 import { Check, Send } from 'lucide-react';
 import PageFrame from '../../app/PageFrame';
 import { supabase } from '../../lib/supabase/client';
+import { useLanguage } from '../../i18n/LanguageContext';
+import type { TranslationKey } from '../../i18n/LanguageContext';
 
 interface SurveyScreenProps { onHome: () => void }
 
-const awarenessOptions = [
-  'Oui, je suis déjà client(e)',
-  'Oui, de nom ou de vue',
-  'Non, je découvre aujourd’hui',
-];
-const discoveryOptions = [
-  'Réseaux sociaux',
-  'Bouche-à-oreille',
-  'En magasin',
-  'Publicité / Affichage',
-  'Nulle part, c’est la 1ère fois',
-];
-const productOptions = ['Fruits secs', 'Mix Premium', 'Snacks et barres', 'Chocolats'];
-const feedbackTags = ['Qualité', 'Design', 'Prix', 'Accueil', 'Innovation'];
-const ratingLabels = ['Décevante', 'Moyenne', 'Bien', 'Très bien', 'Excellente'];
+const awarenessOptions = ['awarenessExisting', 'awarenessKnown', 'awarenessNew'] as const;
+const discoveryOptions = ['discoverySocial', 'discoveryWord', 'discoveryStore', 'discoveryAd', 'discoveryFirst'] as const;
+const productOptions = ['productDryFruits', 'productMix', 'productSnacks', 'productChocolate'] as const;
+const feedbackTags = ['tagQuality', 'tagDesign', 'tagPrice', 'tagWelcome', 'tagInnovation'] as const;
+const ratingLabels = ['ratingBad', 'ratingAverage', 'ratingGood', 'ratingVeryGood', 'ratingExcellent'] as const;
 
 export default function SurveyScreen({ onHome }: SurveyScreenProps) {
+  const { t } = useLanguage();
   const [awareness, setAwareness] = useState('');
   const [discoveryChannels, setDiscoveryChannels] = useState<string[]>([]);
   const [favorite, setFavorite] = useState('');
@@ -46,68 +39,73 @@ export default function SurveyScreen({ onHome }: SurveyScreenProps) {
     event.preventDefault();
     if (!awareness || rating === null) return;
     if (!supabase) {
-      setErrorMessage('Le formulaire est momentanément indisponible. Réessaie plus tard.');
+      setErrorMessage(t('surveyUnavailable'));
       return;
     }
     setSubmitting(true);
     setErrorMessage('');
-    const { error } = await supabase.from('survey_responses').insert({
-      awareness,
-      discovery_channels: discoveryChannels,
-      favorite_product: favorite || null,
-      rating,
-      tags: selectedTags,
-      comment: comment.trim() || null,
-    });
-    if (error) setErrorMessage('Ton avis n’a pas pu être envoyé. Vérifie ta connexion et réessaie.');
-    else setSubmitted(true);
-    setSubmitting(false);
+    try {
+      const { error } = await supabase.from('survey_responses').insert({
+        awareness: t(awareness as TranslationKey),
+        discovery_channels: discoveryChannels.map((value) => t(value as TranslationKey)),
+        favorite_product: favorite ? t(favorite as TranslationKey) : null,
+        rating,
+        tags: selectedTags.map((value) => t(value as TranslationKey)),
+        comment: comment.trim() || null,
+      });
+      if (error) setErrorMessage(t('surveySendError'));
+      else setSubmitted(true);
+    } catch {
+      setErrorMessage(t('surveySendError'));
+    } finally {
+      setSubmitting(false);
+    }
   }
 
-  return <PageFrame eyebrow="VOTRE AVIS COMPTE" title={submitted ? 'Merci pour votre avis !' : 'Votre avis nous aide à grandir !'} description={submitted ? 'Merci de nous aider à rendre l’expérience Raya encore meilleure.' : 'Quelques réponses rapides nous aideront à mieux vous connaître.'} onHome={onHome}>
-    {submitted ? <section className="success-panel"><span className="success-icon"><Check size={30} /></span><h2>Merci d’avoir participé</h2><p>Votre avis a bien été enregistré.</p><button className="primary-button" type="button" onClick={onHome}>Retour à l’accueil</button></section> :
+  return <PageFrame eyebrow={t('surveyEyebrow')} title={submitted ? t('surveyThanksTitle') : t('surveyTitle')} description={submitted ? t('surveyThanksDescription') : t('surveyDescription')} onHome={onHome}>
+    {submitted ? <section className="success-panel"><span className="success-icon"><Check size={30} /></span><h2>{t('thanksTitle')}</h2><p>{t('thanksMessage')}</p><button className="primary-button" type="button" onClick={onHome}>{t('returnHome')}</button></section> :
       <form className="survey-form" onSubmit={submitSurvey}>
         {errorMessage && <p className="survey-error" role="alert">{errorMessage}</p>}
         <fieldset className="survey-question">
-          <legend>Connaissiez-vous notre marque avant aujourd’hui ? <span>*</span></legend>
-          <div className="choice-grid awareness-grid" role="group" aria-label="Notoriété de la marque">
-            {awarenessOptions.map((option) => <button key={option} className={`choice-button ${awareness === option ? 'selected' : ''}`} type="button" aria-pressed={awareness === option} onClick={() => setAwareness(option)}>{option}</button>)}
+          <legend>{t('questionAwareness')} <span>*</span></legend>
+          <div className="choice-grid awareness-grid" role="group" aria-label={t('questionAwareness')}>
+            {awarenessOptions.map((key) => <button key={key} className={`choice-button ${awareness === key ? 'selected' : ''}`} type="button" aria-pressed={awareness === key} onClick={() => setAwareness(key)}>{t(key)}</button>)}
           </div>
         </fieldset>
 
         <fieldset className="survey-question">
-          <legend>Où avez-vous entendu parler de nous ?</legend>
-          <div className="choice-pills" role="group" aria-label="Canaux de découverte">
-            {discoveryOptions.map((option) => <button key={option} className={`choice-pill ${discoveryChannels.includes(option) ? 'selected' : ''}`} type="button" aria-pressed={discoveryChannels.includes(option)} onClick={() => toggleSelection(option, discoveryChannels, setDiscoveryChannels, 'Nulle part, c’est la 1ère fois')}>{option}</button>)}
+          <legend>{t('questionDiscovery')}</legend>
+          <div className="choice-pills" role="group" aria-label={t('questionDiscovery')}>
+            {discoveryOptions.map((key) => <button key={key} className={`choice-pill ${discoveryChannels.includes(key) ? 'selected' : ''}`} type="button" aria-pressed={discoveryChannels.includes(key)} onClick={() => toggleSelection(key, discoveryChannels, setDiscoveryChannels, 'discoveryFirst')}>{t(key)}</button>)}
           </div>
         </fieldset>
 
         <fieldset className="survey-question">
-          <legend>Quel univers de produits préférez-vous ?</legend>
-          <div className="choice-grid product-choice-grid" role="group" aria-label="Univers de produits préféré">
-            {productOptions.map((option) => <button key={option} className={`choice-button ${favorite === option ? 'selected' : ''}`} type="button" aria-pressed={favorite === option} onClick={() => setFavorite(option)}>{option}</button>)}
+          <legend>{t('questionProduct')}</legend>
+          <div className="choice-grid product-choice-grid" role="group" aria-label={t('questionProduct')}>
+            {productOptions.map((key) => <button key={key} className={`choice-button ${favorite === key ? 'selected' : ''}`} type="button" aria-pressed={favorite === key} onClick={() => setFavorite(key)}>{t(key)}</button>)}
           </div>
         </fieldset>
 
         <fieldset className="survey-question">
-          <legend>Quelle image vous laisse notre marque ? <span>*</span></legend>
-          <div className="rating-list" role="group" aria-label="Note de 1 à 5">
-            {ratingLabels.map((label, index) => {
+          <legend>{t('questionImage')} <span>*</span></legend>
+          <div className="rating-list" role="group" aria-label={`${t('questionImage')} 1–5`}>
+            {ratingLabels.map((key, index) => {
               const value = index + 1;
-              return <button className={`rating-button ${rating === value ? 'selected' : ''}`} type="button" key={label} onClick={() => setRating(value)} aria-pressed={rating === value} aria-label={`${value} sur 5 : ${label}`}><span>{label}</span><strong>{value}</strong></button>;
+              return <button className={`rating-button ${rating === value ? 'selected' : ''}`} type="button" key={key} onClick={() => setRating(value)} aria-pressed={rating === value} aria-label={`${value} / 5 : ${t(key)}`}><span>{t(key)}</span><strong>{value}</strong></button>;
             })}
           </div>
         </fieldset>
 
         <fieldset className="survey-question">
-          <legend>Quels éléments souhaitez-vous souligner ?</legend>
-          <div className="choice-pills feedback-pills" role="group" aria-label="Impressions">
-            {feedbackTags.map((tag) => <button key={tag} className={`choice-pill ${selectedTags.includes(tag) ? 'selected' : ''}`} type="button" aria-pressed={selectedTags.includes(tag)} onClick={() => toggleSelection(tag, selectedTags, setSelectedTags)}>{tag}</button>)}
+          <legend>{t('questionTags')}</legend>
+          <div className="choice-pills feedback-pills" role="group" aria-label={t('questionTags')}>
+            {feedbackTags.map((key) => <button key={key} className={`choice-pill ${selectedTags.includes(key) ? 'selected' : ''}`} type="button" aria-pressed={selectedTags.includes(key)} onClick={() => toggleSelection(key, selectedTags, setSelectedTags)}>{t(key)}</button>)}
           </div>
-          <label className="comment-label">Un commentaire ? <span>(facultatif)</span><textarea value={comment} onChange={(event) => setComment(event.target.value)} rows={2} maxLength={400} placeholder="Votre message" /></label>
+          <label className="comment-label">{t('comment')} <span>{t('optional')}</span><textarea value={comment} onChange={(event) => setComment(event.target.value)} rows={2} maxLength={400} placeholder={t('commentPlaceholder')} /></label>
         </fieldset>
 
-        <div className="survey-submit-row"><small>Temps estimé : moins d’une minute</small><button className="primary-button" type="submit" disabled={!awareness || rating === null || submitting}>{submitting ? 'Envoi…' : 'Envoyer mon avis'} {!submitting && <Send size={17} />}</button></div>
+        <div className="survey-submit-row"><small>{t('timeEstimate')}</small><button className="primary-button" type="submit" disabled={!awareness || rating === null || submitting}>{submitting ? t('submitting') : t('submitSurvey')} {!submitting && <Send size={17} />}</button></div>
       </form>}
   </PageFrame>;
 }
