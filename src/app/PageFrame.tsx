@@ -16,7 +16,7 @@ export default function PageFrame({ eyebrow, title, description, onHome, childre
         <button className="back-button" type="button" onClick={onHome}>
           <ArrowLeft size={19} /> <span>Accueil</span>
         </button>
-        <div className="brand"><span className="brand-mark">R</span><span>RAYA NUTS</span></div>
+        <div className="brand"><img className="brand-logo" src="/assets/raya-foods-logo.svg" alt="Raya Nuts" /></div>
       </header>
       <section className="subpage-heading">
         <p className="eyebrow">{eyebrow}</p>
@@ -28,3 +28,4 @@ export default function PageFrame({ eyebrow, title, description, onHome, childre
     </main>
   );
 }
+

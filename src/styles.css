@@ -22,6 +22,52 @@
 .kiosk-shell .card-copy small{color:#5b5b5b}
 .kiosk-shell .card-arrow{color:#e30613}
 .kiosk-shell footer{color:#777;letter-spacing:.1em}
+/* Raya Foods identity shared by the landing page and every in-app screen. */
+:root{--raya-red:#e30613;--raya-ink:#292929;--raya-grey:#5b5b5b;--raya-line:#dedede;--raya-surface:#fff;--raya-soft:#f4f4f4;--raya-red-soft:#fff0f1;font-family:Poppins,Montserrat,ui-sans-serif,system-ui,sans-serif;color:var(--raya-ink);background:var(--raya-soft)}
+body{background:var(--raya-soft);color:var(--raya-ink)}
+.kiosk-shell{background:radial-gradient(ellipse at 92% 8%,#ffe8e9 0,transparent 28%),linear-gradient(145deg,#fff 0%,#f4f4f4 100%)}
+.subpage-shell .brand{min-height:72px;color:var(--raya-red)}
+.subpage-shell .brand-logo{width:90px;height:74px}
+.subpage-shell .subpage-heading h1{color:var(--raya-ink);font-family:Poppins,Montserrat,ui-sans-serif,system-ui,sans-serif;font-weight:700;letter-spacing:-.035em}
+.subpage-shell .subpage-heading .eyebrow{color:var(--raya-red)}
+.subpage-shell .subpage-heading .intro{color:var(--raya-grey)}
+.subpage-shell footer{color:#777;letter-spacing:.08em}
+.subpage-shell .back-button,.subpage-shell .primary-button{border-radius:10px;border-color:var(--raya-red);background:var(--raya-red);color:#fff}
+.subpage-shell .back-button{background:#fff;color:var(--raya-red)}
+.subpage-shell .back-button:hover,.subpage-shell .primary-button:hover:not(:disabled){border-color:#bf0010;background:#bf0010;color:#fff}
+.subpage-shell .back-button:hover{background:var(--raya-red-soft);color:var(--raya-red)}
+.subpage-shell .search-box,.subpage-shell .filter-chip,.subpage-shell .social-card,.subpage-shell .survey-question,.subpage-shell .game-toolbar,.subpage-shell .pdf-actions,.subpage-shell .pdf-carousel-controls,.subpage-shell .success-panel{border-color:var(--raya-line);background:var(--raya-surface);color:var(--raya-grey)}
+.subpage-shell .filter-chip.active{border-color:var(--raya-red);background:var(--raya-red);color:#fff}
+.subpage-shell .social-card:hover{border-color:var(--raya-red);box-shadow:0 12px 28px #e306131c}
+.subpage-shell .social-icon{background:var(--raya-red-soft);color:var(--raya-red)}
+.subpage-shell .social-copy small,.subpage-shell .social-copy strong,.subpage-shell .social-arrow{color:var(--raya-red)}
+.subpage-shell .social-qr{border-color:#e8e8e8;background:#fff}
+.subpage-shell .survey-question legend,.subpage-shell .form-label{color:var(--raya-ink)}
+.subpage-shell .survey-question legend span{color:var(--raya-red)}
+.subpage-shell .rating-button{border-color:var(--raya-line);background:#fff;color:var(--raya-grey)}
+.subpage-shell .rating-button strong{background:#f2f2f2;color:var(--raya-red)}
+.subpage-shell .rating-button.selected{border-color:var(--raya-red);background:var(--raya-red-soft);color:var(--raya-red)}
+.subpage-shell .rating-button.selected strong{background:var(--raya-red);color:#fff}
+.subpage-shell .form-label select,.subpage-shell .form-label textarea{border-color:var(--raya-line);color:var(--raya-ink)}
+.subpage-shell .form-label select:focus,.subpage-shell .form-label textarea:focus{border-color:var(--raya-red);outline:2px solid #e3061326}
+.subpage-shell .success-icon{background:var(--raya-red-soft);color:var(--raya-red)}
+.subpage-shell .success-panel h2{color:var(--raya-red);font-family:Poppins,Montserrat,ui-sans-serif,system-ui,sans-serif;font-weight:700}
+.subpage-shell .game-score strong,.subpage-shell .game-progress strong{color:var(--raya-red)}
+.subpage-shell .game-actions button{border-color:var(--raya-line);background:#fff;color:var(--raya-grey)}
+.subpage-shell .game-actions button:hover:not(:disabled){border-color:var(--raya-red);color:var(--raya-red)}
+.subpage-shell .mahjong-board{border-color:#ddd;background:linear-gradient(145deg,#f4f4f4,#e9e9e9);box-shadow:inset 0 0 0 5px #fff}
+.subpage-shell .mahjong-tile{border-color:#ddd;background:linear-gradient(150deg,#fff,#f4f4f4);box-shadow:0 3px 0 #d6d6d6;color:#414141}
+.subpage-shell .tile-selected{outline-color:var(--raya-red);background:var(--raya-red-soft)}
+.subpage-shell .tile-hint{outline-color:var(--raya-red)}
+.subpage-shell .game-win{border-color:#f4b4b8;background:var(--raya-red-soft);color:#6b2025}
+.subpage-shell .pdf-action-links a{border-color:var(--raya-red);color:var(--raya-red)}
+.subpage-shell .pdf-action-links a:hover{background:var(--raya-red-soft)}
+.subpage-shell .pdf-carousel{border-color:var(--raya-line)}
+.subpage-shell .pdf-page-stage{background:#f1f1f1}
+.subpage-shell .pdf-carousel-controls button{border-color:var(--raya-line);color:var(--raya-red)}
+.subpage-shell .pdf-page-count strong{color:var(--raya-red)}
+.subpage-shell .pdf-page-dots{background:#fff}
+.subpage-shell .pdf-page-dots button.active{background:var(--raya-red);box-shadow:0 0 0 4px #e306131a}
 @media(max-width:600px){.kiosk-shell .welcome{margin:38px 0 28px;padding:22px 18px}.kiosk-shell .experience-card{min-height:116px}.brand-logo{width:98px;height:80px}}
 .experience-card{align-items:center}
 .card-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f6eee4;color:#6b7c45}
