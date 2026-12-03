@@ -1,10 +1,11 @@
-import { ArrowUpRight, Camera, Link as LinkIcon, Music2, Play } from 'lucide-react';
+import { ArrowUpRight, Camera, Globe, Link as LinkIcon, Music2, Play } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import PageFrame from '../../app/PageFrame';
 
 interface SocialScreenProps { onHome: () => void }
 
 const accounts = [
+  { name: 'Site web', handle: 'raya-foods.com/fr', href: 'https://raya-foods.com/fr', detail: 'Découvrez le site officiel Raya Foods.', Icon: Globe },
   { name: 'YouTube', handle: '@rayanuts2972', href: 'https://www.youtube.com/@rayanuts2972', detail: 'Les vidéos et les moments Raya Nuts.', Icon: Play },
   { name: 'Facebook', handle: 'Raya Nuts', href: 'https://www.facebook.com/Rayanuts', detail: 'Actualités, produits et nouveautés.', Icon: LinkIcon },
   { name: 'Instagram', handle: '@raya.nuts', href: 'https://www.instagram.com/raya.nuts/', detail: 'Nos nouveautés et les coulisses de Raya.', Icon: Camera },
