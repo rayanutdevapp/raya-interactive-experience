@@ -18,7 +18,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
     <nav className="experience-grid" aria-label="Expériences Raya">{items.map((item)=>{
       const content=<><span className="card-number">{item.number}</span><span className="card-copy"><span className="card-icon"><item.Icon size={19} strokeWidth={1.8} /></span><strong>{item.title}</strong><small>{item.detail}</small></span><ArrowUpRight className="card-arrow" size={22} aria-hidden="true" /></>;
       return 'href' in item
-        ? <a className="experience-card" key={item.number} href={item.href}>{content}</a>
+        ? <a className="experience-card" key={item.number} href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>
         : <button className="experience-card" key={item.number} type="button" onClick={() => onNavigate(item.route)}>{content}</button>;
     })}</nav>
     <footer>Découvrez · Jouez · Partagez</footer>
