@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
-import CatalogScreen from '../features/catalog/CatalogScreen';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import HomePage from '../features/home/HomePage';
 import SocialScreen from '../features/social/SocialScreen';
 import SurveyScreen from '../features/survey/SurveyScreen';
+
+const CatalogScreen = lazy(() => import('../features/catalog/CatalogScreen'));
 
 type Screen = 'home' | 'catalog' | 'survey' | 'social';
 const screens = new Set<Screen>(['home', 'catalog', 'survey', 'social']);
@@ -25,9 +26,10 @@ export default function App() {
     window.location.hash = next === 'home' ? '#/' : `#/${next}`;
   };
 
-  if (screen === 'catalog') return <CatalogScreen onHome={() => navigate('home')} />;
+  if (screen === 'catalog') return <Suspense fallback={<main className="kiosk-shell"><p className="intro">Chargement du catalogue…</p></main>}><CatalogScreen onHome={() => navigate('home')} /></Suspense>;
   if (screen === 'survey') return <SurveyScreen onHome={() => navigate('home')} />;
   if (screen === 'social') return <SocialScreen onHome={() => navigate('home')} />;
   return <HomePage onNavigate={navigate} />;
 }
+
 

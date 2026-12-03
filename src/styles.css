@@ -80,6 +80,22 @@
 .pdf-viewer-shell{overflow:hidden;border:1px solid #e7ddd0;border-radius:16px;background:#fff;box-shadow:0 12px 32px #48281912}
 .pdf-viewer{display:block;width:100%;height:clamp(650px,78vh,1100px);border:0;background:#f2eee8}
 @media(max-width:560px){.pdf-viewer{height:76vh;min-height:620px}}
+.pdf-carousel{overflow:hidden;border:1px solid #e7ddd0;border-radius:16px;background:#fff;box-shadow:0 12px 32px #48281912}
+.pdf-page-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:620px;padding:clamp(10px,2vw,22px);background:#e9e4db;outline:none;touch-action:pan-y}
+.pdf-page-canvas{display:block;max-width:100%;height:auto;background:#fff;box-shadow:0 5px 20px #30231824}
+.pdf-loading{position:absolute;inset:0;z-index:1;display:grid;place-items:center;padding:24px;background:#f7f2e9e8;color:#746961;text-align:center}
+.pdf-error{color:#7d1d26}
+.pdf-carousel-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e7ddd0;background:#fffdf8}
+.pdf-carousel-controls button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:max-content;padding:11px 14px;border:1px solid #e7ddd0;border-radius:11px;background:#fff;color:#7d1d26;font-weight:700;cursor:pointer}
+.pdf-carousel-controls button:last-child{justify-self:end}
+.pdf-carousel-controls button:disabled{opacity:.4;cursor:not-allowed}
+.pdf-page-count{color:#746961;font-size:14px;text-align:center}
+.pdf-page-count strong{color:#7d1d26}
+.pdf-page-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:0 14px 16px;background:#fffdf8}
+.pdf-page-dots button{width:11px;height:11px;padding:0;border:0;border-radius:50%;background:#dfd2c3;cursor:pointer}
+.pdf-page-dots button.active{background:#7d1d26;box-shadow:0 0 0 4px #7d1d261a}
+@media(max-width:560px){.pdf-page-stage{min-height:450px;padding:8px}.pdf-carousel-controls{padding:10px;gap:6px}.pdf-carousel-controls button{padding:10px}.pdf-carousel-controls button span{font-size:12px}.pdf-page-count{font-size:12px}}
 @media(max-width:800px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-toolbar{align-items:flex-start}.game-actions{width:100%;margin-left:0}}
 @media(max-width:560px){.subpage-topbar .brand{font-size:12px}.back-button{padding:10px 13px}.social-grid{grid-template-columns:1fr}.rating-list{gap:5px}.rating-button{min-height:75px;padding:9px 4px}.rating-button span{font-size:10px}.product-grid{grid-template-columns:1fr}.survey-submit-row{align-items:flex-start;flex-direction:column}.survey-submit-row .primary-button{width:100%}.mahjong-board{gap:3px;padding:8px}.mahjong-tile{padding:2px;border-radius:5px;font-size:9px}}
+
 
