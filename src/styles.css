@@ -73,6 +73,13 @@
 .tile-hint{outline:3px solid #829352;animation:hint-pulse .8s ease-in-out infinite alternate}
 .game-win{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border:1px solid #d8e1ca;border-radius:16px;background:#f1f5eb;color:#465a32}
 @keyframes hint-pulse{to{filter:brightness(1.1);box-shadow:0 0 0 5px #82935230}}
+.pdf-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;padding:14px 17px;border:1px solid #e7ddd0;border-radius:14px;background:#fffdf8;color:#746961;font-size:14px}
+.pdf-action-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pdf-action-links a{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #e7ddd0;border-radius:10px;color:#7d1d26;text-decoration:none;font-weight:700}
+.pdf-action-links a:hover{background:#f7f2e9}
+.pdf-viewer-shell{overflow:hidden;border:1px solid #e7ddd0;border-radius:16px;background:#fff;box-shadow:0 12px 32px #48281912}
+.pdf-viewer{display:block;width:100%;height:clamp(650px,78vh,1100px);border:0;background:#f2eee8}
+@media(max-width:560px){.pdf-viewer{height:76vh;min-height:620px}}
 @media(max-width:800px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-toolbar{align-items:flex-start}.game-actions{width:100%;margin-left:0}}
 @media(max-width:560px){.subpage-topbar .brand{font-size:12px}.back-button{padding:10px 13px}.social-grid{grid-template-columns:1fr}.rating-list{gap:5px}.rating-button{min-height:75px;padding:9px 4px}.rating-button span{font-size:10px}.product-grid{grid-template-columns:1fr}.survey-submit-row{align-items:flex-start;flex-direction:column}.survey-submit-row .primary-button{width:100%}.mahjong-board{gap:3px;padding:8px}.mahjong-tile{padding:2px;border-radius:5px;font-size:9px}}
 
